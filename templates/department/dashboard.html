@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="utf-8">
+    <title>Кафедра — сводка</title>
+</head>
+<body>
+    <h1>Сводка по кафедре</h1>
+    <p>Всего преподавателей: {{ teachers_count }}</p>
+    <p>На полной ставке: {{ fulltime_count }}</p>
+    <p>На неполной ставке: {{ parttime_count }}</p>
+
+    <h2>Преподаватели (первые 10)</h2>
+    <ul>
+        {% for t in teachers %}
+            <li>
+                <a href="{% url 'department:teacher_detail' t.pk %}">
+                    {{ t }} ({{ t.position }}, ставка {{ t.rate }})
+                    — рабочее место: {{ t.workplace }}
+                </a>
+            </li>
+        {% empty %}
+            <li>Преподавателей пока нет.</li>
+        {% endfor %}
+    </ul>
+
+    <p><a href="{% url 'department:teacher_list' %}">Полный список преподавателей</a></p>
+    <p><a href="/admin/">Перейти в админ-панель</a></p>
+</body>
+</html>
+
+

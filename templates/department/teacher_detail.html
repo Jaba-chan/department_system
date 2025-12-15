@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="utf-8">
+    <title>{{ teacher }} — информация</title>
+</head>
+<body>
+    <h1>{{ teacher }}</h1>
+    <p><strong>Должность:</strong> {{ teacher.position }}</p>
+    <p><strong>Ставка:</strong> {{ teacher.rate }}</p>
+    <p><strong>Рабочее место:</strong> {{ teacher.workplace }}</p>
+
+    <h2>Дисциплины</h2>
+    <ul>
+        {% for td in teacher.teacherdiscipline_set.all %}
+            <li>{{ td.discipline }}{% if td.role %} ({{ td.role }}){% endif %}</li>
+        {% empty %}
+            <li>Нет закреплённых дисциплин.</li>
+        {% endfor %}
+    </ul>
+
+    <h2>Дополнительная работа</h2>
+    <ul>
+        {% for da in teacher.dutyassignment_set.all %}
+            <li>
+                {{ da.duty_type }}
+                {% if da.start_date %} c {{ da.start_date }}{% endif %}
+                {% if da.end_date %} по {{ da.end_date }}{% endif %}
+                {% if da.comment %} — {{ da.comment }}{% endif %}
+            </li>
+        {% empty %}
+            <li>Дополнительная работа не назначена.</li>
+        {% endfor %}
+    </ul>
+
+    <p><a href="{% url 'department:teacher_list' %}">К списку преподавателей</a></p>
+    <p><a href="/admin/department/teacher/{{ teacher.pk }}/change/">Редактировать в админке</a></p>
+</body>
+</html>
+
+

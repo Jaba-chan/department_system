@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="utf-8">
+    <title>Преподаватели кафедры</title>
+</head>
+<body>
+    <h1>Преподаватели кафедры</h1>
+    <table border="1" cellspacing="0" cellpadding="4">
+        <thead>
+        <tr>
+            <th>ФИО</th>
+            <th>Должность</th>
+            <th>Ставка</th>
+            <th>Рабочее место</th>
+        </tr>
+        </thead>
+        <tbody>
+        {% for t in teachers %}
+            <tr>
+                <td><a href="{% url 'department:teacher_detail' t.pk %}">{{ t }}</a></td>
+                <td>{{ t.position }}</td>
+                <td>{{ t.rate }}</td>
+                <td>{{ t.workplace }}</td>
+            </tr>
+        {% empty %}
+            <tr><td colspan="4">Преподавателей пока нет.</td></tr>
+        {% endfor %}
+        </tbody>
+    </table>
+
+    <p><a href="{% url 'department:dashboard' %}">На сводку</a></p>
+    <p><a href="/admin/department/teacher/add/">Добавить преподавателя</a></p>
+</body>
+</html>
+
+
